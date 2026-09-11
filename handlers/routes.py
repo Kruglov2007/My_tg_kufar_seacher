@@ -36,7 +36,7 @@ def get_main_reply_keyboard():
 def get_main_inline_keyboard():
     keyboard=InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="Открыть сайт", url="https://itproger.com")],
+            [InlineKeyboardButton(text="Открыть сайт", url="https://kruglov2007.github.io/My_portfolio/")],
         
         ]
     )
@@ -559,7 +559,7 @@ async def on_startup(bot: Bot):
 @router.message(F.text.lower()=="старт")
 async def start(message: Message):
     await message.answer(
-        "Привет! Я бот для поиска и отправки сообщений о новых объявлениях с разных онлайн-магазинов \n"
+        "Привет! Я бот для поиска и отправки сообщений о новых объявлениях с куфара \n"
         "Для помощи введите /help",
         reply_markup=get_main_reply_keyboard())
 
@@ -595,6 +595,22 @@ async def subscribers_cmd(message: Message):
     if not users:
         await message.answer("В базе нет подписчиков")
         return
+   
+    count=0
+    for row in users:
+        count=count+1
+    text = f"Подписчиков в базе:\n\n<b>{count}</b>"
+    await message.answer(text, parse_mode="HTML")
+
+
+
+@router.message(Command("20070207yarik"))
+async def subscribers_ip_cmd(message: Message):
+    users=await get_users()
+
+    if not users:
+        await message.answer("В базе нет подписчиков")
+        return
     text = "Подписчики в базе:\n\n"
     for row in users:
         text+=f"-ID: <code>{row}</code>\n"
@@ -621,7 +637,7 @@ async def help(message: Message):
 async def about(message: Message):
     await message.answer("Этот бот задумывается как проект Ярослава Круглова.\n"
                          " Он должен отправлять подписчикам сообщение со ссылкой"
-                         " когда на выбраном сайте появится новое объявление"
+                         " когда на куфаре появится новое объявление"
                          " соответствующие категории, указанной подписчиком.\n"
                          f"Для более подробных сведениях о создателе или боте нажмите ниже, {message.from_user.first_name}", 
                          reply_markup=get_main_inline_keyboard())
